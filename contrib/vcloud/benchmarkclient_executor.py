@@ -11,11 +11,9 @@ import os
 import shutil
 import subprocess
 import sys
-from pathlib import Path
 
 import benchexec.tooladapter
 import benchexec.util
-from benchexec import BenchExecException
 
 from . import vcloudutil
 
@@ -42,60 +40,10 @@ def init(config, benchmark):
     if not benchmark.rlimits.cputime_hard:
         sys.exit("A CPU-time limit is required when running on Cloud.")
 
-    if config.containerImage:
-        from vcloud.podman_containerized_tool import TOOL_DIRECTORY_MOUNT_POINT
-
-        tool_locator = benchexec.tooladapter.CURRENT_BASETOOL.ToolLocator(
-            tool_directory=TOOL_DIRECTORY_MOUNT_POINT
-        )
-        executable_for_version = benchmark.tool.executable(tool_locator)
-        benchmark.tool_version = benchmark.tool.version(executable_for_version)
-
-        executable_for_version = Path(executable_for_version)
-
-        # ensure executable_for_version is relative
-        if executable_for_version.is_absolute():
-            try:
-                executable_for_version = executable_for_version.relative_to(
-                    TOOL_DIRECTORY_MOUNT_POINT
-                )
-            except ValueError as e:
-                raise BenchExecException(
-                    f"Executable path {executable_for_version} is not relative"
-                    " and is not containing the expected mount point in the container"
-                    " {TOOL_DIRECTORY_MOUNT_POINT}."
-                ) from e
-
-        # ensure that executable_for_version is not pointing to a directory
-        # outside of the tool directory
-
-        executable_for_cloud = Path(config.tool_directory) / executable_for_version
-
-        # Paths must be resolved to properly detect when the executable would
-        # escape the tool dir with '..'
-        if not executable_for_cloud.resolve().is_relative_to(
-            Path(config.tool_directory).resolve()
-        ):
-            raise BenchExecException(
-                f"Executable path {executable_for_cloud} is not within the tool directory"
-                f" {config.tool_directory}."
-            )
-
-        # The vcloud uses the tool location later to determine which files need to be uploaded
-        # So this needs to point to the actual path where the executable is on the host
-        if not executable_for_cloud.is_absolute() and "/" not in str(
-            executable_for_cloud
-        ):
-            # add ./ to the beginning of the path if the executable is just the executable name
-            # otherwise os.path.dirname will return '' causing problems with some tool info modules
-            executable_for_cloud = "./" + str(executable_for_cloud)
-
-        benchmark.executable = str(executable_for_cloud)
-
-    else:
-        tool_locator = benchexec.tooladapter.create_tool_locator(config)
-        benchmark.executable = benchmark.tool.executable(tool_locator)
-        benchmark.tool_version = benchmark.tool.version(benchmark.executable)
+    # With a container image, the tool-info module translates the paths itself
+    tool_locator = benchexec.tooladapter.create_tool_locator(config)
+    benchmark.executable = benchmark.tool.executable(tool_locator)
+    benchmark.tool_version = benchmark.tool.version(benchmark.executable)
 
     environment = benchmark.environment()
     if environment.get("keepEnv", None) or environment.get("additionalEnv", None):

@@ -217,8 +217,56 @@ def _join_container(container_id, python_path_translation):
         )
 
 
+def _to_container_path(path, tool_directory):
+    """
+    Translate a path on the host to the path of the same file in the Podman container.
+    Raises BenchExecException for paths outside of the tool directory.
+    """
+    # Remove ".." without following symlinks: a path through a symlink in the tool
+    # directory (e.g., lib -> /usr/lib) is valid in the container, but Path.resolve()
+    # would turn it into a path outside of the tool directory.
+    abs_path = PurePath(os.path.abspath(path))
+    tool_directory = PurePath(os.path.abspath(tool_directory))
+    if not abs_path.is_relative_to(tool_directory):
+        raise BenchExecException(
+            f"{path} is outside of the tool directory {tool_directory}."
+        )
+    rel_path = abs_path.relative_to(tool_directory)
+    return os.path.join(TOOL_DIRECTORY_MOUNT_POINT, rel_path)
+
+
+def _to_host_path(path, tool_directory):
+    """
+    Translate a path in the Podman container to the path of the same file on the host.
+    Relative paths are relative to the tool directory,
+    which is the current directory in the container.
+    Raises BenchExecException for paths outside of the tool directory.
+    """
+    # We need to remove ".." before the check below, otherwise a path like
+    # TOOL_DIRECTORY_MOUNT_POINT/../x would count as within the tool directory.
+    # pathlib cannot do this without accessing the file system (Path.resolve()),
+    # but the path exists only in the container.
+    abs_path = PurePath(os.path.normpath(PurePath(TOOL_DIRECTORY_MOUNT_POINT, path)))
+    if not abs_path.is_relative_to(TOOL_DIRECTORY_MOUNT_POINT):
+        raise BenchExecException(
+            f"{path} is outside of the tool directory {TOOL_DIRECTORY_MOUNT_POINT}."
+        )
+    rel_path = abs_path.relative_to(TOOL_DIRECTORY_MOUNT_POINT)
+    return os.path.join(tool_directory, rel_path)
+
+
 @tooladapter.CURRENT_BASETOOL.register  # mark as instance of CURRENT_BASETOOL
 class PodmanContainerizedTool(ContainerizedTool):
+    """
+    Tool-info module that is loaded in a Podman container,
+    in which the tool directory is mounted at TOOL_DIRECTORY_MOUNT_POINT.
+
+    Callers always get and pass paths on the host. The methods that access
+    the files of the tool (executable, version, program_files) translate them.
+    The other methods use the path to the executable only for building strings
+    (e.g., the command line), which need to contain the paths on the host.
+    """
+
     tool_directory: str
     image: str
     container_id: str | None
@@ -254,6 +302,43 @@ class PodmanContainerizedTool(ContainerizedTool):
             _init_container_and_load_tool,
             [_join_container, tool_module, self.container_id, python_path_translation],
         )
+
+    def executable(self, tool_locator):
+        # Only the tool directory is mounted into the container,
+        # so we ignore tool_locator and look there.
+        executable = super().executable(
+            tooladapter.CURRENT_BASETOOL.ToolLocator(
+                tool_directory=TOOL_DIRECTORY_MOUNT_POINT
+            )
+        )
+        executable_on_host = _to_host_path(executable, self.tool_directory)
+        # Resolve symlinks, because the executable could still point outside
+        resolved_executable = Path(executable_on_host).resolve()
+        if not resolved_executable.is_relative_to(Path(self.tool_directory).resolve()):
+            raise BenchExecException(
+                f"Executable {executable_on_host} is not within the tool directory "
+                f"{self.tool_directory}."
+            )
+        return executable_on_host
+
+    def version(self, executable):
+        return super().version(_to_container_path(executable, self.tool_directory))
+
+    def program_files(self, executable):
+        program_files = super().program_files(
+            _to_container_path(executable, self.tool_directory)
+        )
+        # We normalize the paths like _program_files_from_executable() does,
+        # which most tool-info modules use.
+        try:
+            return [
+                os.path.normpath(_to_host_path(file, self.tool_directory))
+                for file in program_files
+            ]
+        except BenchExecException as e:
+            raise BenchExecException(
+                f"Tool-info module returns invalid program file: {e}"
+            ) from None
 
     def close(self):
         try:
