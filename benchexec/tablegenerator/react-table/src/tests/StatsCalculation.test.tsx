@@ -11,6 +11,7 @@ import fs from "fs";
 import * as renderer from "react-test-renderer";
 import { getOverviewProps } from "./utils";
 import { computeStats, filterComputableStatistics } from "../utils/stats";
+import { enqueue } from "../workers/workerDirector";
 
 const testDir = "../test_integration/expected/";
 
@@ -93,3 +94,32 @@ fs.readdirSync(testDir)
       });
     });
   });
+
+describe("stats worker", () => {
+  it("computes stdev per bucket when another bucket contains Infinity", async () => {
+    const item = (
+      categoryType: string,
+      resultType: string,
+      column: string,
+    ) => ({
+      categoryType,
+      resultType,
+      column,
+      columnType: "measure",
+      columnTitle: "cputime",
+    });
+    const result = (await enqueue({
+      name: "stats",
+      data: [
+        item("correct", "true", "1"),
+        item("correct", "true", "3"),
+        item("wrong", "false", "Infinity"),
+      ],
+    })) as Record<string, Record<string, string>>;
+
+    expect(result.total.stdev).toBe("Infinity");
+    expect(result.wrong_false.stdev).toBe("Infinity");
+    expect(result.correct.stdev).toBe("1");
+    expect(result.correct_true.stdev).toBe("1");
+  });
+});
