@@ -376,7 +376,7 @@ onmessage = function (e) {
       continue;
     }
     const valuesHaveNegInf = Number(values.min) === -Infinity;
-    const valuesHavePosInf = Number(total.max) === Infinity;
+    const valuesHavePosInf = Number(values.max) === Infinity;
     values.stdev = calculateStdev(
       valuesHaveNegInf,
       valuesHavePosInf,
