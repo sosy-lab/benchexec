@@ -9,6 +9,10 @@ SPDX-License-Identifier: Apache-2.0
 
 # BenchExec Changelog
 
+## BenchExec 3.38 - 2026-12-04
+
+- One improved tool-info module.
+
 ## BenchExec 3.37 - 2026-11-20
 
 - One improved tool-info module.
