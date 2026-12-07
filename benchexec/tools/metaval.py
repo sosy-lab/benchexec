@@ -168,6 +168,14 @@ class MetaVal1:
 
 
 class MetaVal2:
+    RESULT_LINE_PREFIXES = (
+        "Witness is correct",
+        "Witness is incorrect",
+        "Witness could not be validated",
+        "There was an error validating the witness",
+        "Witness file does not exist",
+    )
+
     def program_files(self, executable):
         return [executable] + BaseTool2._program_files_from_executable(
             executable, ["lib", "src", "config"]
@@ -197,20 +205,28 @@ class MetaVal2:
 
     def determine_result(self, run):
         separator = ":"
-        if not run.output:
+        # Other output, e.g., log messages, may follow the result line.
+        result_line = next(
+            (
+                line
+                for line in reversed(run.output)
+                if line.startswith(self.RESULT_LINE_PREFIXES)
+            ),
+            None,
+        )
+        if result_line is None:
             return benchexec.result.RESULT_ERROR
-        lastline = run.output[-1]
-        if lastline.startswith("Witness is correct"):
+        if result_line.startswith("Witness is correct"):
             return benchexec.result.RESULT_TRUE_PROP
-        elif lastline.startswith("Witness is incorrect"):
+        elif result_line.startswith("Witness is incorrect"):
             # Newer versions name the violated property in parentheses,
             # e.g., "Witness is incorrect (valid-deref)" followed by the reason
-            match = re.match(r"Witness is incorrect \(([\w-]+)\)", lastline)
+            match = re.match(r"Witness is incorrect \(([\w-]+)\)", result_line)
             if match:
                 return benchexec.result.RESULT_FALSE_PROP + f"({match.group(1)})"
             return benchexec.result.RESULT_FALSE_PROP
         elif any(
-            lastline.startswith(start_identifier)
+            result_line.startswith(start_identifier)
             for start_identifier in (
                 "Witness could not be validated",
                 "There was an error validating the witness",
@@ -218,19 +234,19 @@ class MetaVal2:
         ):
             prefix = (
                 benchexec.result.RESULT_UNKNOWN
-                if lastline.startswith("Witness could not be validated")
+                if result_line.startswith("Witness could not be validated")
                 else benchexec.result.RESULT_ERROR
             )
-            if separator in lastline:
+            if separator in result_line:
                 return (
                     prefix
                     + "("
-                    + lastline.split(separator, maxsplit=1)[1].strip()
+                    + result_line.split(separator, maxsplit=1)[1].strip()
                     + ")"
                 )
             else:
                 return prefix
-        elif lastline.startswith("Witness file does not exist"):
+        elif result_line.startswith("Witness file does not exist"):
             return benchexec.result.RESULT_ERROR + "(no witness)"
         else:
             return benchexec.result.RESULT_ERROR
