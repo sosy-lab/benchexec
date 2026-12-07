@@ -9,12 +9,18 @@ import importlib.util
 import os
 import subprocess
 import tempfile
+import types
 import unittest
 from unittest import mock
 
 from vcloud import benchmarkclient_executor
+from vcloud.podman_containerized_tool import (
+    TOOL_DIRECTORY_MOUNT_POINT,
+    PodmanContainerizedTool,
+)
 
 from benchexec import BenchExecException
+from benchexec.containerized_tool import ContainerizedTool
 
 # The script has a name that is not a valid module name, so we load it manually.
 _spec = importlib.util.spec_from_file_location(
@@ -176,3 +182,54 @@ class TestHandleCloudResults(unittest.TestCase):
         values = self.handle_result_of_single_run(None)
         self.assertNotIn("vcloud-containerImage", values)
         self.assertEqual(values["vcloud-runId"], "42")
+
+
+class TestPodmanContainerizedToolPaths(unittest.TestCase):
+    def create_tool(self, tool_directory, mock_result):
+        """
+        Create a PodmanContainerizedTool without container,
+        whose tool-info module returns mock_result for every method.
+        """
+        config = types.SimpleNamespace(tool_directory=tool_directory)
+        # Skip starting the worker process, creating the container,
+        # and loading the tool-info module in it
+        with mock.patch.object(ContainerizedTool, "__init__", return_value=None):
+            tool = PodmanContainerizedTool("dummy_module", config, "dummy-image")
+        # ContainerizedTool calls the tool-info module with _forward_call().
+        # The mock returns mock_result instead, and it records the arguments,
+        # so the tests can check which paths would be passed to the module.
+        tool._forward_call = mock.Mock(return_value=mock_result)
+        return tool
+
+    def test_executable(self):
+        for tool_directory, executable, expected_executable in [
+            ("/tool", TOOL_DIRECTORY_MOUNT_POINT + "/bin/dummy", "/tool/bin/dummy"),
+            ("../tool", "bin/dummy", "../tool/bin/dummy"),
+            (".", "dummy", "./dummy"),
+        ]:
+            with self.subTest(tool_directory=tool_directory, executable=executable):
+                tool = self.create_tool(tool_directory, executable)
+                self.assertEqual(tool.executable(None), expected_executable)
+
+    def test_outside_of_tool_directory(self):
+        for executable in ["/usr/bin/dummy", "../dummy"]:
+            with self.subTest(executable=executable):
+                tool = self.create_tool("/tool", executable)
+                with self.assertRaises(BenchExecException):
+                    tool.executable(None)
+        for program_file in ["/usr/lib", "../lib"]:
+            with self.subTest(program_file=program_file):
+                tool = self.create_tool("/tool", [program_file])
+                with self.assertRaises(BenchExecException):
+                    tool.program_files("/tool/bin/dummy")
+        with self.assertRaises(BenchExecException):
+            self.create_tool("/tool", "1.0").version("/usr/bin/dummy")
+
+    def test_program_files(self):
+        tool = self.create_tool("/tool", [TOOL_DIRECTORY_MOUNT_POINT + "/bin", "lib"])
+        self.assertEqual(
+            tool.program_files("/tool/bin/dummy"), ["/tool/bin", "/tool/lib"]
+        )
+        tool._forward_call.assert_called_once_with(
+            "program_files", (TOOL_DIRECTORY_MOUNT_POINT + "/bin/dummy",), {}
+        )
