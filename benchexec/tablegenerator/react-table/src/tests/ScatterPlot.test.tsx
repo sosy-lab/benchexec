@@ -34,7 +34,9 @@ type OverviewInstance = {
 type PlotInstance = {
   props: { tools: Array<{ toolIdx: number; columns: Array<Col> }> };
   resultsOptions: Record<string, unknown>;
+  scalingOptions: { logarithmic: string };
   regressionOptions: { linear: string };
+  prepareLineData: (dataPoints: number[][]) => Array<{ x: number; y: number }>;
   refreshUrlState: () => void;
   handleType: (toolIdx: number, colIdx: string) => string;
 };
@@ -200,6 +202,88 @@ describe("Scatter Plot linear regression should match HTML snapshot", () => {
       expect(plot).toMatchSnapshot();
     },
   );
+});
+
+describe("Scatter Plot logarithmic regression", () => {
+  const collectNodes = (
+    node: unknown,
+    predicate: (el: {
+      type: string;
+      props: Record<string, unknown>;
+    }) => boolean,
+  ): Array<{ type: string; props: Record<string, unknown> }> => {
+    if (!node || typeof node !== "object") {
+      return [];
+    }
+    const el = node as {
+      type?: string;
+      props?: Record<string, unknown>;
+      children?: unknown[];
+    };
+    const matches =
+      typeof el.type === "string" &&
+      el.props &&
+      predicate({ type: el.type, props: el.props })
+        ? [{ type: el.type, props: el.props }]
+        : [];
+    const children = Array.isArray(el.children) ? el.children : [];
+    return children.reduce(
+      (acc, child) => acc.concat(collectNodes(child, predicate)),
+      matches,
+    );
+  };
+
+  it("omits non-positive points in logarithmic scale so SVG paths never contain NaN", () => {
+    const cpuOptions = colsWithToolRef
+      .filter((col) => col.display_title === "cputime")
+      .map((col) => ({
+        value: col.toolIdx + "-" + col.colIdx,
+        toString: () => col.display_title + " of runset " + col.toolIdx,
+      }));
+    const params = getSelections(cpuOptions[0], cpuOptions[1] ?? cpuOptions[0]);
+    setUrlParams({
+      ...params,
+      scaling: plotInstance.scalingOptions.logarithmic,
+      regression: plotInstance.regressionOptions.linear,
+    });
+
+    const tree = plot.toJSON();
+    const regPaths = collectNodes(
+      tree,
+      (el) =>
+        el.type === "path" &&
+        typeof el.props.className === "string" &&
+        el.props.className.includes("regression-line"),
+    );
+    expect(regPaths.length).toBeGreaterThan(0);
+    for (const p of regPaths) {
+      expect(typeof p.props.d).toBe("string");
+      expect(p.props.d).not.toContain("NaN");
+    }
+
+    const regCircles = collectNodes(
+      tree,
+      (el) =>
+        el.type === "circle" &&
+        typeof el.props.className === "string" &&
+        el.props.className.includes("regression-line"),
+    );
+    for (const c of regCircles) {
+      expect(Number.isNaN(c.props.cx)).toBe(false);
+      expect(Number.isNaN(c.props.cy)).toBe(false);
+    }
+
+    const filteredLine = plotInstance.prepareLineData([
+      [0, 1],
+      [1, 2],
+      [2, -1],
+      [3, 4],
+    ]);
+    expect(filteredLine).toEqual([
+      { x: 1, y: 2 },
+      { x: 3, y: 4 },
+    ]);
+  });
 });
 
 // Creates an array of tuples of the selection for the X-axis and Y-axis
