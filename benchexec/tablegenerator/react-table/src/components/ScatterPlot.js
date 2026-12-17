@@ -32,6 +32,7 @@ import {
   renderOptgroupsSetting,
   getConfidenceIntervalBorders,
   getDataPointsOfRegression,
+  hasOnlyMissingCategories,
   renderResetButton,
 } from "../utils/plot";
 import calcRegression from "regression";
@@ -96,11 +97,15 @@ export default class ScatterPlot extends React.Component {
     const defaultName =
       getRunSetName(this.props.tools[0]) + " " + this.props.columns[0][1];
 
+    const onlyMissingCategories = hasOnlyMissingCategories(this.props.table);
     let { results, scaling, toolX, toolY, columnX, columnY, line, regression } =
       {
         ...this.defaultValues,
         ...getURLParameters(),
       };
+    if (onlyMissingCategories) {
+      results = this.resultsOptions.all;
+    }
 
     let dataX, dataY, areAllColsHidden;
 
@@ -145,6 +150,7 @@ export default class ScatterPlot extends React.Component {
       nameY: defaultName,
       value: false,
       areAllColsHidden,
+      isResultSelectionDisabled: onlyMissingCategories,
     };
 
     if (dataX && !areAllColsHidden) {
@@ -342,7 +348,10 @@ export default class ScatterPlot extends React.Component {
               this.state.results,
               (ev) => setURLParameter({ results: ev.target.value }),
               this.resultsOptions,
-              "In addition to which results are selected here, any filters will still be applied.",
+              this.state.isResultSelectionDisabled
+                ? "All results are shown because no expected result category (like 'correct' or 'wrong') is available. Any defined filters will still be applied."
+                : "In addition to which results are selected here, any filters will still be applied.",
+              this.state.isResultSelectionDisabled,
             )}
             <div className="settings-subcontainer">
               {renderOptgroupsSetting(

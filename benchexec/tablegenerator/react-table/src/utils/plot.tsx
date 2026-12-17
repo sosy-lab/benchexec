@@ -252,10 +252,26 @@ function getDataPointsOfRegression(
     });
 }
 
+function hasOnlyMissingCategories(
+  table: ReadonlyArray<{ results: ReadonlyArray<{ category?: string }> }>,
+): boolean {
+  let hasAnyResult = false;
+  for (const row of table) {
+    for (const result of row.results) {
+      hasAnyResult = true;
+      if (result.category !== "missing") {
+        return false;
+      }
+    }
+  }
+  return hasAnyResult;
+}
+
 export {
   renderSetting,
   renderOptgroupsSetting,
   renderResetButton,
   getConfidenceIntervalBorders,
   getDataPointsOfRegression,
+  hasOnlyMissingCategories,
 };
