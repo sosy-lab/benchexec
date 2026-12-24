@@ -414,6 +414,9 @@ export default class ScatterPlot extends React.Component {
 
   renderRegressionLine = (dataPoints) => {
     const lineData = this.prepareRegressionLineData(dataPoints);
+    if (lineData.length === 0) {
+      return null;
+    }
     return (
       <LineMarkSeries
         className="regression-line"
@@ -433,6 +436,9 @@ export default class ScatterPlot extends React.Component {
 
   renderConfidenceIntervalLine = (dataPoints, identifier) => {
     const lineData = this.prepareLineData(dataPoints);
+    if (lineData.length === 0) {
+      return null;
+    }
     return (
       <LineSeries
         className="regression-line"
@@ -445,8 +451,9 @@ export default class ScatterPlot extends React.Component {
     );
   };
 
-  prepareRegressionLineData = (dataPoints) =>
-    dataPoints
+  prepareRegressionLineData = (dataPoints) => {
+    const isLog = this.state.scaling === this.scalingOptions.logarithmic;
+    return dataPoints
       .sort((val1, val2) => val1[0] - val2[0])
       .map((data, index) => {
         const lowerBorderData =
@@ -463,17 +470,22 @@ export default class ScatterPlot extends React.Component {
           "95% Confidence Interval": `[${lowerBorderData},${upperBorderData}]`,
         };
       })
+      .filter((point) => !isLog || (point.x > 0 && point.y > 0))
       .sort((val1, val2) => val1.x - val2.x);
+  };
 
-  prepareLineData = (dataPoints) =>
-    dataPoints
+  prepareLineData = (dataPoints) => {
+    const isLog = this.state.scaling === this.scalingOptions.logarithmic;
+    return dataPoints
       .map((data) => {
         return {
           x: data[0],
           y: data[1],
         };
       })
+      .filter((point) => !isLog || (point.x > 0 && point.y > 0))
       .sort((val1, val2) => val1.x - val2.x);
+  };
 
   // ------------------------handeling----------------------------
   handleType = (tool, column) => {

@@ -34,7 +34,9 @@ type OverviewInstance = {
 type PlotInstance = {
   props: { tools: Array<{ toolIdx: number; columns: Array<Col> }> };
   resultsOptions: Record<string, unknown>;
+  scalingOptions: { logarithmic: string };
   regressionOptions: { linear: string };
+  prepareLineData: (dataPoints: number[][]) => Array<{ x: number; y: number }>;
   refreshUrlState: () => void;
   handleType: (toolIdx: number, colIdx: string) => string;
 };
@@ -200,6 +202,74 @@ describe("Scatter Plot linear regression should match HTML snapshot", () => {
       expect(plot).toMatchSnapshot();
     },
   );
+});
+
+describe("Scatter Plot logarithmic regression", () => {
+  it("omits non-positive points in logarithmic scale so SVG paths never contain NaN", () => {
+    const cpuCol = colsWithToolRef.find(
+      (col) => col.toolIdx === 0 && col.display_title === "cputime",
+    );
+    const wallCol = colsWithToolRef.find(
+      (col) => col.toolIdx === 0 && col.display_title === "walltime",
+    );
+    if (!cpuCol || !wallCol) {
+      throw new Error("Expected cputime and walltime columns for run set 0");
+    }
+
+    const params = getSelections(
+      {
+        value: `${cpuCol.toolIdx}-${cpuCol.colIdx}`,
+        toString: () => `${cpuCol.display_title} of runset ${cpuCol.toolIdx}`,
+      },
+      {
+        value: `${wallCol.toolIdx}-${wallCol.colIdx}`,
+        toString: () => `${wallCol.display_title} of runset ${wallCol.toolIdx}`,
+      },
+    );
+    setUrlParams({
+      ...params,
+      scaling: plotInstance.scalingOptions.logarithmic,
+      regression: plotInstance.regressionOptions.linear,
+    });
+
+    const regPaths = plot.root.findAll(
+      (el) =>
+        el.type === "path" &&
+        typeof el.props.className === "string" &&
+        el.props.className.includes("regression-line"),
+    );
+    expect(regPaths.length).toBeGreaterThan(0);
+    for (const p of regPaths) {
+      expect(typeof p.props.d).toBe("string");
+      expect(p.props.d).not.toContain("NaN");
+    }
+
+    const regMarkGroups = plot.root.findAll(
+      (el) =>
+        el.type === "g" &&
+        typeof el.props.className === "string" &&
+        el.props.className.includes("regression-line"),
+    );
+    const regCircles = regMarkGroups.flatMap((group) =>
+      group.findAllByType("circle"),
+    );
+    expect(regCircles.length).toBeGreaterThan(0);
+    for (const c of regCircles) {
+      expect(Number.isNaN(c.props.cx)).toBe(false);
+      expect(Number.isNaN(c.props.cy)).toBe(false);
+    }
+
+    const filteredLine = plotInstance.prepareLineData([
+      [0, 1],
+      [1, 2],
+      [2, -1],
+      [3, 4],
+    ]);
+    expect(filteredLine).toEqual([
+      { x: 1, y: 2 },
+      { x: 3, y: 4 },
+    ]);
+  });
 });
 
 // Creates an array of tuples of the selection for the X-axis and Y-axis
