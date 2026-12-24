@@ -334,6 +334,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -3933,6 +3934,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -7532,6 +7534,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -11131,6 +11134,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -11672,6 +11676,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -15780,6 +15785,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -16321,6 +16327,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -19268,6 +19275,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -23191,6 +23199,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -27087,6 +27096,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -30983,6 +30993,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -34528,6 +34539,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -38127,6 +38139,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -41726,6 +41739,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -45390,6 +45404,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -49054,6 +49069,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -53015,6 +53031,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -56976,6 +56993,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -60640,6 +60658,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -64304,6 +64323,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -67942,6 +67962,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -71877,6 +71898,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -75515,6 +75537,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -76056,6 +76079,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -76597,6 +76621,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -77138,6 +77163,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -77679,6 +77705,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -78220,6 +78247,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -78761,6 +78789,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -79302,6 +79331,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -79843,6 +79873,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -80384,6 +80415,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -80925,6 +80957,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -114691,6 +114724,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -148376,6 +148410,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -183735,6 +183770,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -184276,6 +184312,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -218474,6 +218511,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -252483,6 +252521,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -286492,6 +286531,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -320258,6 +320298,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -353916,6 +353957,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -354457,6 +354499,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -354998,6 +355041,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -355539,6 +355583,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -356080,6 +356125,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -356621,6 +356667,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -357162,6 +357209,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -357703,6 +357751,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -358244,6 +358293,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -415302,6 +415352,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -472279,6 +472330,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -529769,6 +529821,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -587070,6 +587123,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -644371,6 +644425,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -701429,6 +701484,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -758379,6 +758435,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -774405,6 +774462,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -790431,6 +790489,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -790972,6 +791031,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -805092,6 +805152,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -805633,6 +805694,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -818592,6 +818654,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -834942,6 +835005,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -851265,6 +851329,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -867588,6 +867653,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -883614,6 +883680,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -899640,6 +899707,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -913624,6 +913692,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -927905,6 +927974,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -942186,6 +942256,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -956170,6 +956241,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -970529,6 +970601,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -973827,6 +973900,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -977125,6 +977199,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -977666,6 +977741,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -981683,6 +981759,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -982224,6 +982301,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -985080,6 +985158,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -988702,6 +988781,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -992297,6 +992377,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -995892,6 +995973,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -999136,6 +999218,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1002434,6 +1002517,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1005732,6 +1005816,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1009396,6 +1009481,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1013357,6 +1013443,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1017318,6 +1017405,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1020982,6 +1021070,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1024646,6 +1024735,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1028555,6 +1028645,7 @@ exports[`Scatter Plot linear regression should match HTML snapshot with X-Axis o
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1032167,6 +1032258,7 @@ exports[`Scatter Plot with columns of different runsets should match HTML snapsh
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1033384,6 +1033476,7 @@ exports[`Scatter Plot with columns of different runsets should match HTML snapsh
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1034601,6 +1034694,7 @@ exports[`Scatter Plot with columns of different runsets should match HTML snapsh
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1035818,6 +1035912,7 @@ exports[`Scatter Plot with columns of different runsets should match HTML snapsh
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1037035,6 +1037130,7 @@ exports[`Scatter Plot with columns of different runsets should match HTML snapsh
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1038252,6 +1038348,7 @@ exports[`Scatter Plot with columns of different runsets should match HTML snapsh
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1039469,6 +1039566,7 @@ exports[`Scatter Plot with columns of different runsets should match HTML snapsh
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1040712,6 +1040810,7 @@ exports[`Scatter Plot with columns of different runsets should match HTML snapsh
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1041955,6 +1042054,7 @@ exports[`Scatter Plot with columns of different runsets should match HTML snapsh
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1043198,6 +1043298,7 @@ exports[`Scatter Plot with columns of different runsets should match HTML snapsh
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1044441,6 +1044542,7 @@ exports[`Scatter Plot with columns of different runsets should match HTML snapsh
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1045684,6 +1045786,7 @@ exports[`Scatter Plot with columns of different runsets should match HTML snapsh
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1046927,6 +1047030,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1047461,6 +1047565,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1047995,6 +1048100,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1048529,6 +1048635,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1049063,6 +1049170,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1049597,6 +1049705,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1050131,6 +1050240,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1052869,6 +1052979,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1055607,6 +1055718,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1058241,6 +1058353,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1060875,6 +1060988,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1061409,6 +1061523,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1061943,6 +1062058,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1063777,6 +1063893,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1065611,6 +1065728,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1066828,6 +1066946,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1068045,6 +1068164,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1069775,6 +1069895,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1071505,6 +1071626,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1073748,6 +1073870,7 @@ exports[`Scatter Plot with columns of different types should match HTML snapshot
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1075991,6 +1076114,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1078729,6 +1078853,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1081467,6 +1081592,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1082001,6 +1082127,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1082535,6 +1082662,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1086341,6 +1086469,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1090147,6 +1090276,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1090681,6 +1090811,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1091215,6 +1091346,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1093860,6 +1093992,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1096505,6 +1096638,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1099139,6 +1099273,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1101773,6 +1101908,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1104835,6 +1104971,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1107897,6 +1108034,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1110581,6 +1110719,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1113265,6 +1113404,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1113799,6 +1113939,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1114333,6 +1114474,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1114867,6 +1115009,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1115401,6 +1115544,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1115935,6 +1116079,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1116469,6 +1116614,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1117003,6 +1117149,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1117537,6 +1117684,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1118071,6 +1118219,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1118605,6 +1118754,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1124139,6 +1124289,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1129673,6 +1129824,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1130207,6 +1130359,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1130741,6 +1130894,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1135114,6 +1135268,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1139487,6 +1139642,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1142757,6 +1142913,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1146027,6 +1146184,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1146561,6 +1146719,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1147095,6 +1147254,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1147629,6 +1147789,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1148163,6 +1148324,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1148697,6 +1148859,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1149231,6 +1149394,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1152443,6 +1152607,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1155655,6 +1155820,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1157764,6 +1157930,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1159873,6 +1160040,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1162116,6 +1162284,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1164359,6 +1164528,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1164893,6 +1165063,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1165427,6 +1165598,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1169638,6 +1169810,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1173849,6 +1174022,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1174383,6 +1174557,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1174917,6 +1175092,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1177967,6 +1178143,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1181017,6 +1181194,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1183975,6 +1184153,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1186933,6 +1187112,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1190319,6 +1190499,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1193705,6 +1193886,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1195539,6 +1195721,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1197373,6 +1197556,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1197907,6 +1198091,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1198441,6 +1198626,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1201424,6 +1201610,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1204407,6 +1204594,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1204941,6 +1205129,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1205475,6 +1205664,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1207297,6 +1207487,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1209119,6 +1209310,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1210849,6 +1211041,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1212579,6 +1212772,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1214737,6 +1214931,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1216895,6 +1217090,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1218112,6 +1218308,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1219329,6 +1219526,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1221109,6 +1221307,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1222889,6 +1223088,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1223423,6 +1223623,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1223957,6 +1224158,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1227763,6 +1227965,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1231569,6 +1231772,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1232103,6 +1232307,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1232637,6 +1232842,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1235282,6 +1235488,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1237927,6 +1238134,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1240507,6 +1240715,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1243087,6 +1243296,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1246095,6 +1246305,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >
@@ -1249103,6 +1249314,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="all"
      >
@@ -1251733,6 +1251945,7 @@ exports[`Scatter Plot with columns of same runset should match HTML snapshot wit
      </span>
      <select
       className="setting-select"
+      disabled={false}
       name="setting-Results"
       value="correct"
      >

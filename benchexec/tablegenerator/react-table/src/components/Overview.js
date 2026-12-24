@@ -10,6 +10,7 @@ import { HashRouter as Router, Routes, Route, Link } from "react-router-dom";
 import Table from "./ReactTable.js";
 import Summary from "./Summary";
 import Info from "./Info";
+import { hasNoExpectedVerdictCategories } from "../utils/plot";
 import SelectColumn from "./SelectColumn";
 import ScatterPlot from "./ScatterPlot.js";
 import QuantilePlot from "./QuantilePlot.js";
@@ -82,6 +83,9 @@ export default class Overview extends React.Component {
 
     const filterable = getFilterableData(this.props.data);
     this.originalTable = tableData;
+    this.hasNoExpectedVerdictCategories = hasNoExpectedVerdictCategories(
+      this.originalTable,
+    );
     this.originalTools = tools;
 
     this.taskIdNames = taskIdNames;
@@ -412,6 +416,9 @@ export default class Overview extends React.Component {
                       getRowName={this.getRowName}
                       hiddenCols={this.state.hiddenCols}
                       isFlexible={this.props.renderPlotsFlexible}
+                      hasNoExpectedVerdictCategories={
+                        this.hasNoExpectedVerdictCategories
+                      }
                     />
                   }
                 />
@@ -425,6 +432,9 @@ export default class Overview extends React.Component {
                       getRowName={this.getRowName}
                       hiddenCols={this.state.hiddenCols}
                       isFlexible={this.props.renderPlotsFlexible}
+                      hasNoExpectedVerdictCategories={
+                        this.hasNoExpectedVerdictCategories
+                      }
                     />
                   }
                 />

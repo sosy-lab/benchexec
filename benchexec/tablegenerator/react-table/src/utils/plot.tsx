@@ -252,10 +252,30 @@ function getDataPointsOfRegression(
     });
 }
 
+function hasNoExpectedVerdictCategories(
+  table: ReadonlyArray<{ results: ReadonlyArray<{ category?: string }> }>,
+): boolean {
+  let hasAnyResult = false;
+  for (const row of table) {
+    for (const result of row.results) {
+      hasAnyResult = true;
+      if (
+        result.category === "correct" ||
+        result.category === "wrong" ||
+        result.category === "unknown"
+      ) {
+        return false;
+      }
+    }
+  }
+  return hasAnyResult;
+}
+
 export {
   renderSetting,
   renderOptgroupsSetting,
   renderResetButton,
   getConfidenceIntervalBorders,
   getDataPointsOfRegression,
+  hasNoExpectedVerdictCategories,
 };

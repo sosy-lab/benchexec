@@ -25,7 +25,11 @@ import {
   getURLParameters,
   getFirstVisibles,
 } from "../utils/utils";
-import { renderResetButton, renderSetting } from "../utils/plot";
+import {
+  hasNoExpectedVerdictCategories,
+  renderResetButton,
+  renderSetting,
+} from "../utils/plot";
 
 export default class QuantilePlot extends React.Component {
   constructor(props) {
@@ -63,10 +67,16 @@ export default class QuantilePlot extends React.Component {
   setPlotData() {
     const queryProps = getURLParameters();
 
+    const onlyNonVerdictCategories =
+      this.props.hasNoExpectedVerdictCategories ??
+      hasNoExpectedVerdictCategories(this.props.table);
     let { selection, plot, scaling, results } = {
       ...this.defaultValues,
       ...queryProps,
     };
+    if (onlyNonVerdictCategories) {
+      results = this.resultsOptions.all;
+    }
 
     const initialSelection = selection;
     const toolIdxes = this.props.tools.map((tool) => tool.toolIdx).join("");
@@ -121,7 +131,8 @@ export default class QuantilePlot extends React.Component {
       isValue,
       isInvisible: [],
       areAllColsHidden: selection === undefined,
-      isResultSelectionDisabled: plot === this.plotOptions.scoreBased,
+      isResultSelectionDisabled:
+        plot === this.plotOptions.scoreBased || onlyNonVerdictCategories,
     };
   }
 
@@ -336,7 +347,7 @@ export default class QuantilePlot extends React.Component {
         let value = null;
         if (
           runResult.category === "correct" ||
-          (!this.state.isResultSelectionDisabled &&
+          (!isPlotScoreBased &&
             this.state.results !== this.resultsOptions.correct)
         ) {
           value = runResult.values[colIdx].raw || null;
@@ -507,6 +518,8 @@ export default class QuantilePlot extends React.Component {
     const resultsTooltip =
       this.state.plot === this.plotOptions.scoreBased
         ? "Score-based Quantile Plots always show correct results offset by the score of wrong results. Any defined filters will still be applied."
+        : this.state.isResultSelectionDisabled
+        ? "All results are shown because no expected result category (like 'correct' or 'wrong') is available. Any defined filters will still be applied."
         : "In addition to which results are selected here, any defined filters will still be applied.";
     return (
       <div className="settings-legend-container">
