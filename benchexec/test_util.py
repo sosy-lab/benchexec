@@ -5,6 +5,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
+import glob
 import os
 import stat
 import tempfile
@@ -218,3 +219,14 @@ class TestGlobRecursive(unittest.TestCase):
             util.glob_recursive(os.path.join(self.base_dir, "sub", "test-suite")),
             [os.path.join(self.base_dir, "sub", "test-suite")],
         )
+
+    def test_same_results_as_glob_without_symlink_loops(self):
+        # The expansion should match glob.iglob(..., recursive=True) wherever
+        # glob.iglob terminates, so result-file patterns behave as documented.
+        for pattern in ["**", "**/", "**/test-suite", "**/*", "sub/**", "sub/**/*"]:
+            full_pattern = os.path.join(self.base_dir, pattern)
+            self.assertCountEqual(
+                util.glob_recursive(full_pattern),
+                glob.iglob(full_pattern, recursive=True),
+                pattern,
+            )

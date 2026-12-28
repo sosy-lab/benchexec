@@ -333,12 +333,26 @@ def glob_recursive(pattern):
         yield from glob.iglob(pattern)
         return
 
+    # "**" at the end of a pattern matches files as well, and a pattern that ends
+    # with a separator matches only directories, but keeps the separator.
+    keep_separator = pattern.endswith(os.sep)
+    remainder = tail.lstrip(os.sep)
     for root in _walk_directories(head):
-        remainder = tail.lstrip(os.sep)
         if remainder:
             yield from glob_recursive(os.path.join(root, remainder))
         else:
-            yield root
+            if keep_separator and not root.endswith(os.sep):
+                yield root + os.sep
+            else:
+                yield root
+            if not keep_separator:
+                with os.scandir(root) as entries:
+                    for entry in entries:
+                        try:
+                            if not entry.is_dir(follow_symlinks=False):
+                                yield entry.path
+                        except OSError:
+                            continue
 
 
 def _walk_directories(pattern):
