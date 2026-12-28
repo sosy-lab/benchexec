@@ -13,6 +13,8 @@ SPDX-License-Identifier: Apache-2.0
 
 - Fix the name of the `ifmissing` attribute of `<requiredfiles>` from BenchExec 3.36
   in changelog and XML DTD.
+- Do not hang when retrieving result files if the tool leaves symbolic links to its
+  working directory behind (#1398).
 
 ## BenchExec 3.38 - 2026-12-04
 
