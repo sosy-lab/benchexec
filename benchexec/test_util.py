@@ -5,6 +5,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
+import glob
 import os
 import stat
 import tempfile
@@ -171,3 +172,61 @@ class TestRmtree(unittest.TestCase):
 
     def test_dir_without_any_permissions(self):
         self.create_and_delete_directory(0)
+
+
+class TestGlobRecursive(unittest.TestCase):
+    def setUp(self):
+        self.base_dir = tempfile.mkdtemp(prefix="benchexec-test-")
+        os.makedirs(os.path.join(self.base_dir, "sub"))
+        for directory in [self.base_dir, os.path.join(self.base_dir, "sub")]:
+            with open(os.path.join(directory, "test-suite"), "w"):
+                pass
+
+    def tearDown(self):
+        util.rmtree(self.base_dir)
+
+    def assertMatchesTestSuiteFiles(self, pattern):
+        self.assertCountEqual(
+            util.glob_recursive(pattern),
+            [
+                os.path.join(self.base_dir, "test-suite"),
+                os.path.join(self.base_dir, "sub", "test-suite"),
+            ],
+        )
+
+    def test_matches_root_and_subdirectory(self):
+        self.assertMatchesTestSuiteFiles(
+            os.path.join(self.base_dir, "**", "test-suite")
+        )
+
+    def test_symlink_to_own_directory(self):
+        # A tool may leave symbolic links to its working directory behind,
+        # and result-file retrieval must not loop forever on them.
+        os.symlink(".", os.path.join(self.base_dir, "loop1"))
+        os.symlink(".", os.path.join(self.base_dir, "loop2"))
+        self.assertMatchesTestSuiteFiles(
+            os.path.join(self.base_dir, "**", "test-suite")
+        )
+
+    def test_symlink_to_parent_directory(self):
+        os.symlink("..", os.path.join(self.base_dir, "sub", "parent"))
+        self.assertMatchesTestSuiteFiles(
+            os.path.join(self.base_dir, "**", "test-suite")
+        )
+
+    def test_pattern_without_double_star(self):
+        self.assertCountEqual(
+            util.glob_recursive(os.path.join(self.base_dir, "sub", "test-suite")),
+            [os.path.join(self.base_dir, "sub", "test-suite")],
+        )
+
+    def test_same_results_as_glob_without_symlink_loops(self):
+        # The expansion should match glob.iglob(..., recursive=True) wherever
+        # glob.iglob terminates, so result-file patterns behave as documented.
+        for pattern in ["**", "**/", "**/test-suite", "**/*", "sub/**", "sub/**/*"]:
+            full_pattern = os.path.join(self.base_dir, pattern)
+            self.assertCountEqual(
+                util.glob_recursive(full_pattern),
+                glob.iglob(full_pattern, recursive=True),
+                pattern,
+            )

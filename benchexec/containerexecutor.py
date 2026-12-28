@@ -8,7 +8,6 @@
 import argparse
 import collections
 import errno
-import glob
 import logging
 import os
 import pickle
@@ -1257,7 +1256,7 @@ class ContainerExecutor(baseexecutor.BaseExecutor):
             else:
                 pattern = tool_output_dir + os.path.join(working_dir, pattern)
             # normalize pattern for preventing directory traversal attacks:
-            for abs_file in glob.iglob(os.path.normpath(pattern), recursive=True):
+            for abs_file in util.glob_recursive(os.path.normpath(pattern)):
                 # We allow the user to match directories and transfer them recursively.
                 if os.path.isdir(abs_file):
                     for root, _dirs, files in os.walk(abs_file):

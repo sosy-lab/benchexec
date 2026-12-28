@@ -314,6 +314,83 @@ def expand_filename_pattern(pattern, base_dir):
     return fileList
 
 
+def glob_recursive(pattern):
+    """
+    Expand a file name pattern that may contain "**", like
+    glob.iglob(pattern, recursive=True), but never enter the same directory twice.
+
+    With glob.iglob(..., recursive=True), a symbolic link that points to one of its
+    own parent directories makes the expansion loop forever, because "**" keeps
+    following it. BenchExec uses such patterns to retrieve the result files of a
+    run from the working directory of the tool, and the tool may leave arbitrary
+    symbolic links behind there, so the expansion needs to be bounded.
+
+    @param pattern: a file name pattern, possibly containing "**"
+    @return: an iterator over all matching file names
+    """
+    head, separator, tail = pattern.partition("**")
+    if not separator:
+        yield from glob.iglob(pattern)
+        return
+
+    # "**" at the end of a pattern matches files as well, and a pattern that ends
+    # with a separator matches only directories, but keeps the separator.
+    keep_separator = pattern.endswith(os.sep)
+    remainder = tail.lstrip(os.sep)
+    for root in _walk_directories(head):
+        if remainder:
+            yield from glob_recursive(os.path.join(root, remainder))
+        else:
+            if keep_separator and not root.endswith(os.sep):
+                yield root + os.sep
+            else:
+                yield root
+            if not keep_separator:
+                with os.scandir(root) as entries:
+                    for entry in entries:
+                        try:
+                            if not entry.is_dir(follow_symlinks=False):
+                                yield entry.path
+                        except OSError:
+                            continue
+
+
+def _walk_directories(pattern):
+    """
+    Yield the directory matching the given pattern and all directories below it,
+    which is what "**" matches, without entering a directory a second time.
+
+    @param pattern: a file name pattern without "**", or "" for the current directory
+    """
+    stack = list(glob.iglob(pattern)) if pattern else ["."]
+    visited = set()
+    while stack:
+        current = stack.pop()
+        try:
+            st = os.stat(current)
+        except OSError:
+            continue
+        if not stat.S_ISDIR(st.st_mode):
+            continue
+        # Symbolic links to a directory that was already entered are skipped,
+        # so links that point to their own parent cannot cause an endless loop.
+        key = (st.st_dev, st.st_ino)
+        if key in visited:
+            continue
+        visited.add(key)
+        yield current
+        try:
+            with os.scandir(current) as entries:
+                for entry in entries:
+                    try:
+                        if entry.is_dir(follow_symlinks=True):
+                            stack.append(entry.path)
+                    except OSError:
+                        continue
+        except OSError:
+            continue
+
+
 def get_files(paths):
     changed = False
     result = []
